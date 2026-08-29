@@ -1,12 +1,12 @@
+[← J0UH profile](https://github.com/J0UH)
+
 <p align="center">
-  <img src="assets/hero.png" alt="Open finance and payments system illustration" width="100%" />
+  <img src="assets/hero.webp" alt="Two institutional frames share a direct channel and a separate reconciliation loop" width="100%" />
 </p>
 
 # Open finance and payments
 
 Payments have been a long-running part of my work, from merchant onboarding and bank authorisation to APIs, webhooks, transaction state, reconciliation, support, and the product surfaces around them. Moving money is only the centre of the diagram. The operating system around it is what makes the product usable.
-
-[Reach out](mailto:ju@jomena.group?subject=Discuss%20Open%20finance%20and%20payments) | [Book a technical call](mailto:ju@jomena.group?subject=Book%20a%20technical%20call%20about%20Open%20finance%20and%20payments)
 
 ## The engineering problem
 
@@ -16,24 +16,24 @@ A payment crosses organisations and asynchronous systems that do not share one c
 
 | Project | What it covers |
 | --- | --- |
-| [Open finance platform](https://github.com/J0UH/open-finance-platform) | Bank-to-bank payments, merchant onboarding, webhooks, reconciliation, and operator tooling. |
+| [Direct bank payments for merchants](https://github.com/J0UH/open-finance-platform) | Account-to-account checkout for ecommerce, apps, and merchant hardware, with bank authorisation, payment status, and reconciliation. |
 | [Wallet and integration SDK](https://github.com/J0UH/wallet-integration-sdk) | Reusable wallet and payment integration surfaces across apps, networks, and providers. |
 
 ## How the pieces fit
 
 ```mermaid
 flowchart TD
-    n0["Merchant"]
-    n1["Payment API"]
-    n2["Consent and bank"]
-    n3["Events"]
-    n4["Settlement record"]
-    n5["Operations"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
+accTitle: Open finance and payments
+accDescr: Merchant intent passes through bank consent into a durable payment event. Webhook delivery and settlement remain separate, and disagreements move to operator reconciliation.
+    merchant["Merchant intent"] --> api["Payment API"]
+    api --> consent{"Bank consent succeeds?"}
+    consent -->|No| status["Explicit pending or failed state"]
+    consent -->|Yes| event["Durable payment event"]
+    event --> delivery["Merchant webhook delivery"]
+    delivery --> reconcile{"Payment state agrees?"}
+    reconcile -->|No| operations["Operator reconciliation"]
+    reconcile -->|Yes| settled["Settlement record"]
+    operations --> event
 ```
 
 ## Principles that carry across the work
@@ -44,8 +44,8 @@ flowchart TD
 - Keep support evidence close to the transaction.
 - Make the common integration short without hiding real states.
 
-<sub>Built under the Aryze umbrella. The underlying source and company IP remain private and owned by Aryze. Delivery involved people across engineering, product, operations, compliance, and design. Open-source foundations retain their original attribution and licences.</sub>
+<sub>Public overview only. Source code, customer data, credentials, and private operating details are not included.</sub>
 
 ## Talk through a similar problem
 
-[Tell me what you are building](mailto:ju@jomena.group?subject=I%20am%20building%20something%20in%20Open%20finance%20and%20payments) or [book a technical call](mailto:ju@jomena.group?subject=Book%20a%20technical%20call%20about%20Open%20finance%20and%20payments). A fuller portfolio site is in preparation.
+Working on something similar? [Tell me about it](mailto:ju@jomena.group?subject=Open%20finance%20and%20payments).
