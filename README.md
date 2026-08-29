@@ -1,45 +1,51 @@
-# Open Finance & Pay by Bank
+<p align="center">
+  <img src="assets/hero.png" alt="Open finance and payments system illustration" width="100%" />
+</p>
 
-> A code-free case study of payment infrastructure I have helped lead and build as Co-founder and CTO of Aryze.
+# Open finance and payments
 
-## What it enables
+Payments have been a long-running part of my work, from merchant onboarding and bank authorisation to APIs, webhooks, transaction state, reconciliation, support, and the product surfaces around them. Moving money is only the centre of the diagram. The operating system around it is what makes the product usable.
 
-Aryze Open Finance gives merchants a practical way to accept bank-to-bank payments. A merchant can configure its organisation and settlement destinations, issue environment-specific API credentials, initiate a payment from its backend, redirect the customer through bank authorisation, and reconcile the result through webhooks and dashboard records.
-
-The public product surface includes:
-
-- A versioned REST API for authentication and payment initiation
-- Short-lived backend access tokens derived from revocable client credentials
-- Redirect-based customer bank authorisation
-- Payment-status webhooks and transaction lookup
-- Sandbox and live environments
-- Merchant onboarding, KYB, bank-destination, API-key, and transaction workflows
-- Public integration guides and API reference material
+[Reach out](mailto:ju@jomena.group?subject=Discuss%20Open%20finance%20and%20payments) | [Book a technical call](mailto:ju@jomena.group?subject=Book%20a%20technical%20call%20about%20Open%20finance%20and%20payments)
 
 ## The engineering problem
 
-Moving money is only one part of a production payment system. Operators also need understandable states, controlled credentials, recoverable webhook handling, reconciliation evidence, environment separation, and a dashboard that makes the operational state legible.
+A payment crosses organisations and asynchronous systems that do not share one clock. The product has to remain understandable when consent is abandoned, a webhook is delayed, a bank returns an unexpected state, or an operator needs evidence weeks later.
 
-The work therefore spans API design, backend services, asynchronous events, merchant and compliance workflows, frontend product design, documentation, infrastructure, observability, and day-to-day operational tooling.
+## Systems and project pages
 
-## My contribution
+| Project | What it covers |
+| --- | --- |
+| [Open finance platform](https://github.com/J0UH/open-finance-platform) | Bank-to-bank payments, merchant onboarding, webhooks, reconciliation, and operator tooling. |
+| [Wallet and integration SDK](https://github.com/J0UH/wallet-integration-sdk) | Reusable wallet and payment integration surfaces across apps, networks, and providers. |
 
-As Co-founder and CTO, my contribution has included technical and product direction, architecture, hands-on engineering, integration design, developer experience, operational readiness, and the coordination needed to move a payment capability from concept to a system that merchants can integrate and operate.
+## How the pieces fit
 
-This is team and company work. This case study describes my leadership and engineering contribution without presenting the underlying source as personal property.
+```mermaid
+flowchart LR
+    n0["Merchant"]
+    n1["Payment API"]
+    n2["Consent and bank"]
+    n3["Events"]
+    n4["Settlement record"]
+    n5["Operations"]
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+```
 
-## Public evidence
+## Principles that carry across the work
 
-- [Aryze Open Finance documentation](https://docs.aryze.io/docs)
-- [Integration quickstart](https://docs.aryze.io/docs/getting-started)
-- [Payment API reference](https://docs.aryze.io/docs/api-reference/payment-api)
-- [Aryze](https://www.aryze.io/)
+- Use one payment-state language across APIs, webhooks, and interfaces.
+- Treat idempotency and replay as product guarantees.
+- Design credentials for revocation and environment separation.
+- Keep support evidence close to the transaction.
+- Make the common integration short without hiding real states.
 
-## Technology areas
+<sub>Built under the Aryze umbrella. The underlying source and company IP remain private and owned by Aryze. Delivery involved people across engineering, product, operations, compliance, and design. Open-source foundations retain their original attribution and licences.</sub>
 
-Payment APIs, open banking, event-driven integration, webhooks, authentication, merchant onboarding, KYB workflows, dashboards, developer documentation, cloud infrastructure, and operational controls.
+## Talk through a similar problem
 
-## Source and confidentiality
-
-This repository is intentionally documentation-only. It contains no private Aryze source code, credentials, customer data, internal endpoints, or proprietary implementation details. The underlying company work remains private and owned by Aryze.
-
+[Tell me what you are building](mailto:ju@jomena.group?subject=I%20am%20building%20something%20in%20Open%20finance%20and%20payments) or [book a technical call](mailto:ju@jomena.group?subject=Book%20a%20technical%20call%20about%20Open%20finance%20and%20payments). A fuller portfolio site is in preparation.
