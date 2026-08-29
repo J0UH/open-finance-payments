@@ -22,7 +22,7 @@ A payment crosses organisations and asynchronous systems that do not share one c
 ## How the pieces fit
 
 ```mermaid
-flowchart LR
+flowchart TD
     n0["Merchant"]
     n1["Payment API"]
     n2["Consent and bank"]
